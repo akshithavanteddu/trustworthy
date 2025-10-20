@@ -44,7 +44,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   
   async function checkPhishing(tabUrl) {
     try {
-      const res = await fetch("https://safebrowsing.googleapis.com/v4/threatMatches:find?key=AIzaSyByMLZEp1jAa-iCQiYdH3Blx8SyMTGRoj0", {
+      const res = await fetch("https://safebrowsing.googleapis.com/v4/threatMatches:find?key=apikey", {
         method: "POST",
         body: JSON.stringify({
           client: { clientId: "trust-extension", clientVersion: "1.0" },
@@ -105,4 +105,5 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       return 50;
     }
   }
+
   
